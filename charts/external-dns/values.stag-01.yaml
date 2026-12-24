@@ -1,7 +1,6 @@
 external-dns:
   domainFilters: 
     - staging.mydomain.com
+  txtOwnerId: stag-01
   extraArgs:
-  - --google-project=stag-01
-  - --registry=txt
-  - --txt-owner-id=stag-01
+    google-project: stag-01
