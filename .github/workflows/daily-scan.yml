@@ -62,6 +62,12 @@ jobs:
           restore-keys: |
             trivy-db-${{ runner.os }}-
 
+      # checkov 3.2.0 pins rustworkx 0.13.2, which segfaults on Python 3.14
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
       - name: Install Checkov & xunit-viewer
         run: |
           pip3 install --no-cache-dir --upgrade pip
