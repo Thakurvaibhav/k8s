@@ -36,7 +36,8 @@ Pinning the upstream version ensures reproducible deployments and controlled upg
 | `external-dns.provider` | DNS provider | `google` |
 | `external-dns.sources` | Resource sources to watch | `[service, gateway-httproute, gateway-grpcroute]` |
 | `external-dns.domainFilters` | Domains ExternalDNS will manage | Set per environment |
-| `external-dns.extraArgs` | Additional command-line arguments | `[--google-project, --registry=txt, --txt-owner-id]` |
+| `external-dns.txtOwnerId` | TXT registry owner ID, unique per cluster | Set per environment |
+| `external-dns.extraArgs` | Additional command-line arguments, as a map | `google-project` |
 | `external-dns.resources` | CPU/memory requests and limits | See values.yaml |
 | `kubernetesProvider` | Cluster platform hint (adjusts TXT prefix) | `GKE` |
 | `sealedCredentials` | Base64 sealed payload for service account JSON | `""` |
@@ -50,7 +51,8 @@ Each environment has its own values file:
 
 Each file configures:
 - `domainFilters`: Environment-specific domains to manage
-- `extraArgs`: GCP project and TXT owner ID for isolation
+- `txtOwnerId`: TXT owner ID for isolation
+- `extraArgs`: GCP project
 
 ## Credentials (SealedSecret Delivery)
 
@@ -81,7 +83,7 @@ helm upgrade --install external-dns ./external-dns \
 |-------|---------------|----------|
 | DNS records not created | Missing or invalid credentials | Verify SealedSecret is unsealed and service account has permissions |
 | Records not updating | Wrong domain filter | Check `domainFilters` match target zones |
-| TXT conflicts | Duplicate owner ID | Use unique `txtOwner` per environment/cluster |
+| TXT conflicts | Duplicate owner ID | Use unique `txtOwnerId` per environment/cluster |
 | High API usage | Too many domain filters | Narrow `domainFilters` to required zones only |
 | Gateway routes not discovered | Gateway status not populated | Verify Gateway controller is working and status addresses are set |
 | Dry-run shows no changes | Sources not configured | Check `sources` list includes expected resource types |
